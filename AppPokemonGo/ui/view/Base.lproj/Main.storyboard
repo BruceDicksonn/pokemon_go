@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Map view configurations" minToolsVersion="14.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="AppPokemonGo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="430" height="932"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsUserLocation="YES" translatesAutoresizingMaskIntoConstraints="NO" id="E3p-f0-F55">
+                                <rect key="frame" x="0.0" y="0.0" width="430" height="932"/>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ER9-Ir-NmG">
+                                <rect key="frame" x="370" y="128" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="50" id="6oc-o8-evf"/>
+                                    <constraint firstAttribute="height" constant="50" id="95w-Gc-aqK"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="compass"/>
+                                <connections>
+                                    <action selector="centerInMap:" destination="BYZ-38-t0r" eventType="touchUpInside" id="7GV-v1-s9h"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xIj-qn-ShJ">
+                                <rect key="frame" x="190" y="804" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="L3t-ag-rUR"/>
+                                    <constraint firstAttribute="width" constant="50" id="alr-Zp-Eos"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="pokeball"/>
+                                <connections>
+                                    <action selector="openPokedex:" destination="BYZ-38-t0r" eventType="touchUpInside" id="NOr-B7-hh1"/>
+                                    <segue destination="nrf-By-mrv" kind="presentation" id="tgp-QP-y6M"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ER9-Ir-NmG" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="10" id="JbE-jT-PuS"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="xIj-qn-ShJ" secondAttribute="bottom" constant="10" id="OoC-IK-XD6"/>
+                            <constraint firstItem="E3p-f0-F55" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="P95-Pz-IXI"/>
+                            <constraint firstItem="E3p-f0-F55" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="TGR-5J-L0M"/>
+                            <constraint firstItem="xIj-qn-ShJ" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Z8u-Re-szL"/>
+                            <constraint firstAttribute="bottom" secondItem="E3p-f0-F55" secondAttribute="bottom" id="u62-SE-5kI"/>
+                            <constraint firstItem="E3p-f0-F55" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="w4B-mR-4cc"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="ER9-Ir-NmG" secondAttribute="trailing" constant="10" id="xuW-iu-S5e"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="map" destination="E3p-f0-F55" id="Exu-w3-His"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-68.372093023255815" y="110.72961373390558"/>
+        </scene>
+        <!--Pokedex View Controller-->
+        <scene sceneID="PbS-lQ-DDT">
+            <objects>
+                <viewController id="nrf-By-mrv" customClass="PokedexViewController" customModule="AppPokemonGo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="fTa-B6-ak3">
+                        <rect key="frame" x="0.0" y="0.0" width="430" height="873"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="MXO-6o-Syk">
+                                <rect key="frame" x="0.0" y="0.0" width="430" height="873"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="pokeCell" id="adf-Ca-GPf">
+                                        <rect key="frame" x="0.0" y="50" width="430" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="adf-Ca-GPf" id="3qc-Ea-UNS">
+                                            <rect key="frame" x="0.0" y="0.0" width="430" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="nrf-By-mrv" id="ObU-kN-wtp"/>
+                                    <outlet property="delegate" destination="nrf-By-mrv" id="MjD-T5-3em"/>
+                                </connections>
+                            </tableView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RA7-Nz-UlC">
+                                <rect key="frame" x="190" y="813" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="39v-Ln-k5f"/>
+                                    <constraint firstAttribute="width" constant="50" id="ogb-gN-PZV"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="map"/>
+                                <connections>
+                                    <action selector="closePokedex:" destination="nrf-By-mrv" eventType="touchUpInside" id="mL3-7d-nbC"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Sa6-ag-Mz3"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Sa6-ag-Mz3" firstAttribute="bottom" secondItem="RA7-Nz-UlC" secondAttribute="bottom" constant="10" id="9aW-zs-ltJ"/>
+                            <constraint firstAttribute="bottom" secondItem="MXO-6o-Syk" secondAttribute="bottom" id="9ak-eP-lht"/>
+                            <constraint firstItem="MXO-6o-Syk" firstAttribute="top" secondItem="fTa-B6-ak3" secondAttribute="top" id="GZK-wV-Ed3"/>
+                            <constraint firstItem="MXO-6o-Syk" firstAttribute="trailing" secondItem="Sa6-ag-Mz3" secondAttribute="trailing" id="c4X-EF-wwz"/>
+                            <constraint firstItem="MXO-6o-Syk" firstAttribute="leading" secondItem="Sa6-ag-Mz3" secondAttribute="leading" id="dAC-3H-UPw"/>
+                            <constraint firstItem="RA7-Nz-UlC" firstAttribute="centerX" secondItem="fTa-B6-ak3" secondAttribute="centerX" id="if0-xR-bPm"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7EN-SZ-o6b" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="694.88372093023258" y="110.72961373390558"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="compass" width="40" height="40"/>
+        <image name="map" width="40" height="40"/>
+        <image name="pokeball" width="40" height="40"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

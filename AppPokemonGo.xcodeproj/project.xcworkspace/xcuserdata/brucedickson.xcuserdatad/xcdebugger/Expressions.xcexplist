@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VariablesViewState
+   version = "1.0">
+   <ContextStates>
+      <ContextState
+         contextName = "PokedexViewController.tableView(_:numberOfRowsInSection:):PokedexViewController.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "nonCapturedPokemons">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "ViewController.locationManagerDidChangeAuthorization(_:):ViewController.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "manager.authorizationStatus">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "CoreDataPokemon.createAllPokemons():CoreDataPokemon.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "countPokemonsInDatabase()">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "CoreDataPokemon.getAllPokemons(isCaptured:):CoreDataPokemon.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "request.predicate">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+   </ContextStates>
+</VariablesViewState>
