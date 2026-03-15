@@ -8,10 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		D036DA752F5E1588003FF52C /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = D036DA742F5E1588003FF52C /* Kingfisher */; };
+		D071EB492F660D21008C9078 /* OggDecoder in Frameworks */ = {isa = PBXBuildFile; productRef = D071EB482F660D21008C9078 /* OggDecoder */; };
+		D071EB4B2F660D39008C9078 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D071EB4A2F660D39008C9078 /* AVFoundation.framework */; };
 		D0B5BF702F579A3100649F54 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0B5BF6F2F579A3100649F54 /* MapKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		D071EB4A2F660D39008C9078 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		D0B5BF532F5799B200649F54 /* AppPokemonGo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppPokemonGo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D0B5BF6F2F579A3100649F54 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -42,8 +45,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D071EB4B2F660D39008C9078 /* AVFoundation.framework in Frameworks */,
 				D036DA752F5E1588003FF52C /* Kingfisher in Frameworks */,
 				D0B5BF702F579A3100649F54 /* MapKit.framework in Frameworks */,
+				D071EB492F660D21008C9078 /* OggDecoder in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -70,6 +75,7 @@
 		D0B5BF6E2F579A3100649F54 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				D071EB4A2F660D39008C9078 /* AVFoundation.framework */,
 				D0B5BF6F2F579A3100649F54 /* MapKit.framework */,
 			);
 			name = Frameworks;
@@ -96,6 +102,7 @@
 			name = AppPokemonGo;
 			packageProductDependencies = (
 				D036DA742F5E1588003FF52C /* Kingfisher */,
+				D071EB482F660D21008C9078 /* OggDecoder */,
 			);
 			productName = AppPokemonGo;
 			productReference = D0B5BF532F5799B200649F54 /* AppPokemonGo.app */;
@@ -127,6 +134,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D036DA732F5E1588003FF52C /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				D071EB472F660D21008C9078 /* XCRemoteSwiftPackageReference "OggDecoder" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D0B5BF542F5799B200649F54 /* Products */;
@@ -380,6 +388,14 @@
 				minimumVersion = 8.8.0;
 			};
 		};
+		D071EB472F660D21008C9078 /* XCRemoteSwiftPackageReference "OggDecoder" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/arkasas/OggDecoder";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -387,6 +403,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D036DA732F5E1588003FF52C /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		D071EB482F660D21008C9078 /* OggDecoder */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D071EB472F660D21008C9078 /* XCRemoteSwiftPackageReference "OggDecoder" */;
+			productName = OggDecoder;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

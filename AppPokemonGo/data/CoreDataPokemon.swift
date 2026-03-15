@@ -44,7 +44,7 @@ class CoreDataPokemon {
             for item in paginationResponse.results {
                 if let response = await repository.fetchPokemon(path: item.url) {
                     if let imageRes = response.sprites.front_default {
-                        createPokemon(name: response.name, imagePath: imageRes, soundPath: "", isCaptured: false)
+                        createPokemon(name: response.name, imagePath: imageRes, soundPath: response.cries.latest ?? "", isCaptured: false)
                     }
 
                 }
@@ -69,7 +69,7 @@ class CoreDataPokemon {
                     createPokemon(
                         name: response.name,
                         imagePath: response.sprites.front_default ?? response.sprites.front_shiny ?? "",
-                        soundPath: "",
+                        soundPath: response.cries.latest ?? "",
                         isCaptured: false)
                 }
             }

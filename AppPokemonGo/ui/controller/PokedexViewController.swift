@@ -19,6 +19,7 @@ class PokedexViewController: UIViewController, UITableViewDelegate, UITableViewD
     let coreDataPokemon = CoreDataPokemon()
     var capturedPokemons:[Pokemon] = []
     var nonCapturedPokemons:[Pokemon] = []
+    let player = OggPlayer()
     
 
     override func viewDidLoad() {
@@ -39,6 +40,18 @@ class PokedexViewController: UIViewController, UITableViewDelegate, UITableViewD
             return pokemonSections.CAPTURED.rawValue
         } else {
             return pokemonSections.NON_CAPTURED.rawValue
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        var currentItem:Pokemon
+        if indexPath.section == pokemonSections.allCases.firstIndex(of: pokemonSections.CAPTURED) {
+            currentItem = capturedPokemons[indexPath.row]
+        } else {
+            currentItem = nonCapturedPokemons[indexPath.row]
+        }
+        Task { @MainActor in
+            await self.player.playOggFromWeb(filePath: currentItem.soundPath!)
         }
     }
     

@@ -18,6 +18,7 @@ class ViewController: UIViewController, MKMapViewDelegate, CLLocationManagerDele
     let coreDataPokemon = CoreDataPokemon()
     let repository = PokemonRepository()
     var pokemons:[Pokemon] = []
+    var player = OggPlayer()
     let alertMessage = UIAlertController(title: "", message: "", preferredStyle: .alert)
     var progressAlert = UIAlertController(title: "Preparando tudo...", message: "Aguarde enquanto trazemos os Pokemons ao plano terreno. \n\nNão se preocupe, isso só acontece uma vez. Mantenha sua conexão com a internet.", preferredStyle: .alert)
     
@@ -79,11 +80,15 @@ class ViewController: UIViewController, MKMapViewDelegate, CLLocationManagerDele
                 
                 pokemon.isCaptured = true
                 
-                self.coreDataPokemon.savePokemon(pokemon: pokemon)
-                self.map.removeAnnotation(annotation)
+                Task { @MainActor in
+                    await self.player.playOggFromWeb(filePath: pokemon.soundPath!)
+                    self.coreDataPokemon.savePokemon(pokemon: pokemon)
+                    self.map.removeAnnotation(annotation)
+                }
                 
                 self.alertMessage.title = "Parabéns!"
                 self.alertMessage.message = "Você capturou o pokemon: \(pokemon.name!)"
+                
             } else {
                 self.alertMessage.title = "Você não pode capturar!"
                 self.alertMessage.message = "Você precisa se aproximar mais para capturar o: \(pokemon.name!)"
